@@ -12,11 +12,10 @@
 
 | Fluxo | Itens | ✅ Passaram | ❌ Falharam |
 | --- | --- | --- | --- |
-| A: Montar pizza | 6 | | |
-| B: Carrinho e frete | 6 | | |
-| C: Cupom | 6 | | |
-| D: Status e cancelamento | 6 | | |
-| Extras (X1, X2) | 2 | | |
+| A: Montar pizza | 4 | | |
+| B: Carrinho e frete | 4 | | |
+| C: Cupom | 4 | | |
+| D: Status e cancelamento | 4 | | |
 
 ## Defeitos em aberto
 
