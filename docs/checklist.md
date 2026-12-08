@@ -26,7 +26,7 @@ Os arquivos `exemplo` de cada pasta mostram como começar.
 | A1 | Unitário | `precoDaPizza` de uma pizza só de Muçarela é R$ 40,00 | R2 | |
 | A2 | Unitário | `precoDaPizza` de Muçarela + Quatro queijos é R$ 52,00, e de Muçarela + Calabresa + Margherita é R$ 44,00 | R2 | |
 | A3 | Unitário | `precoDaPizza` de Calabresa com borda recheada é R$ 50,00 | R3 | |
-| A4 | Unitário | `pizzaValida` com 0, 1, 3 e 4 sabores: só 1 e 3 são válidas | R1 | |
+| A4 | Unitário | Valor-limite de `pizzaValida`: 0 sabores → `false`; 1 sabor → `true`; 3 sabores → `true`; 4 sabores → `false` | R1 | |
 | A5 | Integração | `POST /api/pedidos` com uma pizza de 4 sabores devolve `400` | R1 | |
 | A6 | E2E | Montar Calabresa + Portuguesa com borda; no carrinho a pizza aparece a R$ 56,00 | R2, R3 | |
 
