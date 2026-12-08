@@ -1,0 +1,22 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #fffbeb; color: #1c1917; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; background: #b91c1c; }
+header a { color: #fff; text-decoration: none; font-weight: 600; }
+.logo { font-size: 1.4rem; }
+main { max-width: 640px; margin: 0 auto; padding: 24px; }
+fieldset { border: 1px solid #d6d3d1; border-radius: 8px; padding: 12px 16px; margin: 0 0 16px; background: #fff; }
+fieldset label { display: block; padding: 6px 0; }
+.campo { display: block; margin: 0 0 12px; }
+.campo input { display: block; margin-top: 4px; padding: 8px; width: 100%; font-size: 1rem; }
+button { padding: 10px 18px; font-size: 1rem; border: 0; border-radius: 6px; background: #b91c1c; color: #fff; cursor: pointer; }
+button.secundario { background: #e7e5e4; color: #1c1917; padding: 4px 10px; font-size: .9rem; }
+ul.pizzas { list-style: none; padding: 0; }
+ul.pizzas li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 12px; margin-bottom: 8px; background: #fff; border-radius: 8px; }
+dl.valores { display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; background: #fff; padding: 12px 16px; border-radius: 8px; }
+dl.valores dd { margin: 0; text-align: right; }
+.total { font-weight: 700; font-size: 1.15rem; }
+.erro { color: #b91c1c; font-weight: 600; }
+.ok { color: #15803d; font-weight: 600; }
+.cozinha { position: fixed; right: 24px; bottom: 24px; padding: 12px 18px; border-radius: 999px; background: #1c1917; color: #fff; font-weight: 600; text-decoration: none; box-shadow: 0 4px 12px rgb(0 0 0 / .25); }
+table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e7e5e4; }

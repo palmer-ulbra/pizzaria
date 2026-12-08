@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cozinha · Pizzaria</title>
+    <link rel="stylesheet" href="estilo.css" />
+  </head>
+  <body>
+    <header>
+      <a class="logo" href="/">🍕 Pizzaria</a>
+      <a href="carrinho.html">Carrinho (<span id="contador">0</span>)</a>
+    </header>
+    <a class="cozinha" href="cozinha.html">👨‍🍳 Cozinha</a>
+
+    <main>
+      <h1>Cozinha</h1>
+      <p>Cada clique em <strong>Avançar</strong> leva o pedido para a próxima etapa.</p>
+      <table>
+        <thead>
+          <tr><th scope="col">Pedido</th><th scope="col">Pizzas</th><th scope="col">Status</th><th scope="col">Ação</th></tr>
+        </thead>
+        <tbody id="pedidos"></tbody>
+      </table>
+      <p id="erro" class="erro" role="alert"></p>
+    </main>
+
+    <script type="module">
+      import { api, atualizarContador } from "./comum.js";
+
+      async function mostrar() {
+        const { dados: pedidos } = await api("GET", "/api/pedidos");
+        const corpo = document.querySelector("#pedidos");
+        if (pedidos.length === 0) {
+          corpo.innerHTML = `<tr><td colspan="4">Nenhum pedido ainda.</td></tr>`;
+          return;
+        }
+        corpo.innerHTML = pedidos
+          .map(
+            (p) => `<tr>
+              <td><a href="pedido.html?id=${p.id}">Pedido nº ${p.id}</a></td>
+              <td>${p.itens.length}</td>
+              <td data-status="${p.id}">${p.status}</td>
+              <td><button type="button" data-id="${p.id}" aria-label="Avançar pedido nº ${p.id}">Avançar</button></td>
+            </tr>`,
+          )
+          .join("");
+        corpo.querySelectorAll("button").forEach((b) =>
+          b.addEventListener("click", async () => {
+            const { ok, dados } = await api("POST", `/api/pedidos/${b.dataset.id}/avancar`);
+            document.querySelector("#erro").textContent = ok ? "" : dados.mensagem;
+            mostrar();
+          }),
+        );
+      }
+
+      atualizarContador();
+      mostrar();
+    </script>
+  </body>
+</html>

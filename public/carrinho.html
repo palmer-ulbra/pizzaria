@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Carrinho · Pizzaria</title>
+    <link rel="stylesheet" href="estilo.css" />
+  </head>
+  <body>
+    <header>
+      <a class="logo" href="/">🍕 Pizzaria</a>
+      <a href="carrinho.html">Carrinho (<span id="contador">0</span>)</a>
+    </header>
+    <a class="cozinha" href="cozinha.html">👨‍🍳 Cozinha</a>
+
+    <main>
+      <h1>Carrinho</h1>
+      <ul class="pizzas" id="pizzas"></ul>
+      <p id="erro" class="erro" role="alert"></p>
+      <dl class="valores" id="valores"></dl>
+
+      <form id="finalizar">
+        <h2>Finalizar pedido</h2>
+        <label class="campo">Telefone <input name="telefone" type="tel" /></label>
+        <label class="campo">Cupom <input name="cupom" /></label>
+        <button type="submit">Confirmar pedido</button>
+      </form>
+    </main>
+
+    <script type="module">
+      import { api, atualizarContador, carrinho, reais } from "./comum.js";
+
+      async function mostrar() {
+        atualizarContador();
+        const pizzas = carrinho.ler();
+        const lista = document.querySelector("#pizzas");
+        const valores = document.querySelector("#valores");
+        document.querySelector("#erro").textContent = "";
+        if (pizzas.length === 0) {
+          lista.innerHTML = "<li>Seu carrinho está vazio.</li>";
+          valores.innerHTML = "";
+          return;
+        }
+
+        const { ok, dados } = await api("POST", "/api/orcamento", { pizzas });
+        lista.innerHTML = pizzas
+          .map((_, i) => {
+            const item = ok ? dados.itens[i] : null;
+            const nome = item ? item.sabores.join(" / ") + (item.borda ? " + borda recheada" : "") : `Pizza ${i + 1}`;
+            return `<li><span>${nome}</span><span>${item ? reais(item.preco) : ""}</span>
+              <button class="secundario" data-i="${i}" aria-label="Remover ${nome}">Remover</button></li>`;
+          })
+          .join("");
+        lista.querySelectorAll("button").forEach((b) =>
+          b.addEventListener("click", () => {
+            carrinho.remover(Number(b.dataset.i));
+            mostrar();
+          }),
+        );
+
+        if (!ok) {
+          document.querySelector("#erro").textContent = dados.mensagem;
+          valores.innerHTML = "";
+          return;
+        }
+        valores.innerHTML = `
+          <dt>Subtotal</dt><dd>${reais(dados.subtotal)}</dd>
+          <dt>Frete</dt><dd>${dados.frete === 0 ? "Frete grátis" : reais(dados.frete)}</dd>
+          <dt class="total">Total</dt><dd class="total">${reais(dados.total)}</dd>`;
+      }
+
+      const form = document.querySelector("#finalizar");
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const { ok, dados } = await api("POST", "/api/pedidos", {
+          telefone: form.telefone.value.trim(),
+          pizzas: carrinho.ler(),
+          cupom: form.cupom.value.trim() || undefined,
+        });
+        if (!ok) {
+          document.querySelector("#erro").textContent = dados.mensagem;
+          return;
+        }
+        carrinho.esvaziar();
+        location.href = `pedido.html?id=${dados.id}`;
+      });
+
+      mostrar();
+    </script>
+  </body>
+</html>

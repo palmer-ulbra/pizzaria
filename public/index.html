@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Monte sua pizza · Pizzaria</title>
+    <link rel="stylesheet" href="estilo.css" />
+  </head>
+  <body>
+    <header>
+      <a class="logo" href="/">🍕 Pizzaria</a>
+      <a href="carrinho.html">Carrinho (<span id="contador">0</span>)</a>
+    </header>
+    <a class="cozinha" href="cozinha.html">👨‍🍳 Cozinha</a>
+
+    <main>
+      <h1>Monte sua pizza</h1>
+      <form id="montar">
+        <fieldset>
+          <legend>Sabores (de 1 a 3, vale o preço do mais caro)</legend>
+          <div id="sabores"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Borda</legend>
+          <label><input type="checkbox" name="borda" /> Borda recheada (+ R$ 8,00)</label>
+        </fieldset>
+        <button type="submit">Adicionar ao carrinho</button>
+        <p id="aviso" class="ok" role="status"></p>
+      </form>
+    </main>
+
+    <script type="module">
+      import { api, atualizarContador, carrinho, reais } from "./comum.js";
+
+      const { dados: sabores } = await api("GET", "/api/sabores");
+      document.querySelector("#sabores").innerHTML = sabores
+        .map((s) => `<label><input type="checkbox" name="sabor" value="${s.id}" /> ${s.nome} — ${reais(s.preco)}</label>`)
+        .join("");
+
+      const form = document.querySelector("#montar");
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        carrinho.adicionar({
+          sabores: [...form.querySelectorAll("[name=sabor]:checked")].map((c) => Number(c.value)),
+          borda: form.borda.checked,
+        });
+        form.reset();
+        atualizarContador();
+        document.querySelector("#aviso").textContent = "Pizza adicionada ao carrinho.";
+      });
+      atualizarContador();
+    </script>
+  </body>
+</html>

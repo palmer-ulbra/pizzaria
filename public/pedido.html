@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Seu pedido · Pizzaria</title>
+    <link rel="stylesheet" href="estilo.css" />
+  </head>
+  <body>
+    <header>
+      <a class="logo" href="/">🍕 Pizzaria</a>
+      <a href="carrinho.html">Carrinho (<span id="contador">0</span>)</a>
+    </header>
+    <a class="cozinha" href="cozinha.html">👨‍🍳 Cozinha</a>
+
+    <main>
+      <h1 id="titulo">Pedido</h1>
+      <p>Status: <strong id="status"></strong></p>
+      <ul class="pizzas" id="pizzas"></ul>
+      <dl class="valores" id="valores"></dl>
+      <p id="erro" class="erro" role="alert"></p>
+      <p>
+        <button type="button" id="cancelar">Cancelar pedido</button>
+        <button type="button" id="atualizar" class="secundario">Atualizar status</button>
+      </p>
+    </main>
+
+    <script type="module">
+      import { api, atualizarContador, reais } from "./comum.js";
+
+      const id = new URLSearchParams(location.search).get("id");
+
+      function mostrar(p) {
+        document.querySelector("#titulo").textContent = `Pedido nº ${p.id}`;
+        document.querySelector("#status").textContent = p.status;
+        document.querySelector("#pizzas").innerHTML = p.itens
+          .map((i) => `<li><span>${i.sabores.join(" / ")}${i.borda ? " + borda recheada" : ""}</span><span>${reais(i.preco)}</span></li>`)
+          .join("");
+        document.querySelector("#valores").innerHTML = `
+          <dt>Subtotal</dt><dd>${reais(p.subtotal)}</dd>
+          <dt>Desconto${p.cupom ? ` (${p.cupom})` : ""}</dt><dd>- ${reais(p.desconto)}</dd>
+          <dt>Frete</dt><dd>${p.frete === 0 ? "Frete grátis" : reais(p.frete)}</dd>
+          <dt class="total">Total</dt><dd class="total">${reais(p.subtotal + p.frete)}</dd>`;
+        document.querySelector("#cancelar").hidden = ["entregue", "cancelado"].includes(p.status);
+      }
+
+      async function carregar() {
+        const { ok, dados } = await api("GET", `/api/pedidos/${id}`);
+        if (ok) mostrar(dados);
+        else document.querySelector("#erro").textContent = dados.mensagem;
+      }
+
+      document.querySelector("#atualizar").addEventListener("click", carregar);
+      document.querySelector("#cancelar").addEventListener("click", async () => {
+        const { ok, dados } = await api("POST", `/api/pedidos/${id}/cancelar`);
+        document.querySelector("#erro").textContent = ok ? "" : dados.mensagem;
+        if (ok) mostrar(dados);
+      });
+
+      atualizarContador();
+      carregar();
+    </script>
+  </body>
+</html>
