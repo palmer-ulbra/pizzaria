@@ -3,9 +3,16 @@
 Um bloco por defeito encontrado. Copiem o modelo (DEF-01) quantas vezes precisarem. Antes de
 entregar, apaguem este parágrafo e o exemplo.
 
-Severidade: **crítica** (para o negócio ou perde dados), **alta** (fluxo principal errado,
-prejuízo), **média** (errado, mas tem contorno ou afeta poucos casos), **baixa** (incômodo,
-sem prejuízo).
+## Severidade
+
+| Severidade | Quando usar | Exemplo (MatriculaJá) |
+| --- | --- | --- |
+| **crítica** | para o negócio ou perde dados | matrícula confirmada some do banco depois de um trancamento |
+| **alta** | fluxo principal errado, com prejuízo | turma cheia aceita mais uma matrícula (o DEF-00 abaixo) |
+| **média** | errado, mas tem contorno ou afeta poucos casos | relatório de ocupação soma as vagas por curso; o coordenador consegue ver turma a turma |
+| **baixa** | incômodo, sem prejuízo | mensagem de erro com erro de digitação |
+
+A severidade sempre vem com o **porquê**: quem é afetado, com que frequência e qual o prejuízo.
 
 ---
 
