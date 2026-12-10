@@ -37,10 +37,10 @@
           .map((i) => `<li><span>${i.sabores.join(" / ")}${i.borda ? " + borda recheada" : ""}</span><span>${reais(i.preco)}</span></li>`)
           .join("");
         document.querySelector("#valores").innerHTML = `
-          <dt>Subtotal</dt><dd>${reais(p.subtotal)}</dd>
-          <dt>Desconto${p.cupom ? ` (${p.cupom})` : ""}</dt><dd>- ${reais(p.desconto)}</dd>
-          <dt>Frete</dt><dd>${p.frete === 0 ? "Frete grátis" : reais(p.frete)}</dd>
-          <dt class="total">Total</dt><dd class="total">${reais(p.subtotal + p.frete)}</dd>`;
+          <dt id="v-subtotal">Subtotal</dt><dd aria-labelledby="v-subtotal">${reais(p.subtotal)}</dd>
+          <dt id="v-desconto">Desconto${p.cupom ? ` (${p.cupom})` : ""}</dt><dd aria-labelledby="v-desconto">- ${reais(p.desconto)}</dd>
+          <dt id="v-frete">Frete</dt><dd aria-labelledby="v-frete">${p.frete === 0 ? "Frete grátis" : reais(p.frete)}</dd>
+          <dt class="total" id="v-total">Total</dt><dd class="total" aria-labelledby="v-total">${reais(p.subtotal + p.frete)}</dd>`;
         document.querySelector("#cancelar").hidden = ["entregue", "cancelado"].includes(p.status);
       }
 

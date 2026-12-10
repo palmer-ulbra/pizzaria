@@ -64,9 +64,9 @@
           return;
         }
         valores.innerHTML = `
-          <dt>Subtotal</dt><dd>${reais(dados.subtotal)}</dd>
-          <dt>Frete</dt><dd>${dados.frete === 0 ? "Frete grátis" : reais(dados.frete)}</dd>
-          <dt class="total">Total</dt><dd class="total">${reais(dados.total)}</dd>`;
+          <dt id="v-subtotal">Subtotal</dt><dd aria-labelledby="v-subtotal">${reais(dados.subtotal)}</dd>
+          <dt id="v-frete">Frete</dt><dd aria-labelledby="v-frete">${dados.frete === 0 ? "Frete grátis" : reais(dados.frete)}</dd>
+          <dt class="total" id="v-total">Total</dt><dd class="total" aria-labelledby="v-total">${reais(dados.total)}</dd>`;
       }
 
       const form = document.querySelector("#finalizar");
