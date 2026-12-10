@@ -3,8 +3,7 @@
 Preparada pelo tech lead a partir da análise de risco. Cada item diz **o que** testar, **em
 qual nível** e **qual regra** da [especificação](especificacao.md) garante o resultado esperado.
 
-O time divide os 4 fluxos (A, B, C e D) entre si: com mais de quatro pessoas, formem duplas; com
-menos, alguém fica com dois. Para cada item:
+O time divide os 4 fluxos (A, B, C e D) entre si. Para cada item:
 
 1. escreva o teste no arquivo indicado;
 2. rode e preencha a coluna **Resultado**: ✅ passou ou ❌ falhou;
