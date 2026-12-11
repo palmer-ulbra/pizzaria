@@ -12,6 +12,9 @@ O time divide os 4 fluxos (A, B, C e D) entre si. Para cada item:
 3. se falhou, confira se **o teste** está certo. Se o teste está certo, o app está errado:
    registre o defeito em [defeitos.md](defeitos.md) e deixe o teste vermelho. **Não altere o
    código do app.**
+4. **um commit por item**, do seu computador, com o teste e a linha da checklist juntos:
+   `git commit -m "A1: ✅"` (se falhou: `"<item>: ❌ DEF-nn"`). Depois, `git pull --rebase` e
+   `git push`. Os commits ao longo da aula mostram o trabalho de cada um.
 
 | Nível | Pasta | Ferramenta | Roda com |
 | --- | --- | --- | --- |
