@@ -41,7 +41,8 @@ npm run test:e2e                   # testes E2E (sobe o servidor sozinho, na por
 | `tests/integracao/` | testes de integração (vitest + supertest) |
 | `tests/e2e/` | testes E2E (Playwright) |
 
-Cada pasta de testes tem um arquivo `exemplo` para copiar o jeito de começar.
+Cada pasta de testes tem um arquivo por fluxo, pronto para completar (`montar-pizza`,
+`carrinho-frete`, `cupom` e `status`), e um arquivo `exemplo` que mostra como escrever um teste.
 
 ## Dicas
 

@@ -5,7 +5,9 @@ qual nível** e **qual regra** da [especificação](especificacao.md) garante o 
 
 O time divide os 4 fluxos (A, B, C e D) entre si. Para cada item:
 
-1. escreva o teste num arquivo novo na pasta do nível (ex.: `tests/unitario/pizza.test.js`);
+1. escreva o teste no arquivo do seu fluxo, na pasta do nível (ex.: o A1 vai em
+   `tests/unitario/montar-pizza.test.js`): troque o `test.todo` (ou `test.fixme`, no E2E) do
+   item por um teste de verdade;
 2. rode e preencha a coluna **Resultado**: ✅ passou ou ❌ falhou;
 3. se falhou, confira se **o teste** está certo. Se o teste está certo, o app está errado:
    registre o defeito em [defeitos.md](defeitos.md) e deixe o teste vermelho. **Não altere o
@@ -17,7 +19,8 @@ O time divide os 4 fluxos (A, B, C e D) entre si. Para cada item:
 | Integração | `tests/integracao/` | vitest + supertest, com `criarApp()` | `npm test` |
 | E2E | `tests/e2e/` | Playwright | `npm run test:e2e` |
 
-Os arquivos `exemplo` de cada pasta mostram como começar.
+Cada fluxo já tem um arquivo pronto em cada pasta: `montar-pizza` (A), `carrinho-frete` (B),
+`cupom` (C) e `status` (D). Os arquivos `exemplo` mostram como escrever um teste.
 
 ## Fluxo A: Montar pizza
 
